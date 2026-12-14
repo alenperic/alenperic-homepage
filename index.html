@@ -1572,6 +1572,51 @@ footer {
   }
 }
 
+
+.blocklist-feature {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad) clamp(2rem, 4.5vw, 4rem);
+}
+.blocklist-feature > a {
+  display: grid;
+  grid-template-columns: minmax(9rem, 19%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 2.4vw, 2.6rem);
+  padding: 1.6rem clamp(1.4rem, 3vw, 3.2rem) 1.6rem 1.6rem;
+  border: 1px solid var(--line-strong);
+  background: radial-gradient(ellipse at 10% 60%, #0d5040, transparent 70%), var(--ink-deep);
+  transition: border-color .2s ease;
+}
+.blocklist-feature > a:hover { border-color: var(--signal); }
+.blocklist-feature img { display: block; width: 100%; height: auto; }
+.blocklist-feature small {
+  color: var(--signal-bright);
+  font: .82rem/1.4 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.blocklist-feature h2 {
+  margin: .5rem 0 .7rem;
+  font-size: clamp(1.65rem, 2.5vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  font-weight: 630;
+}
+.blocklist-feature p { margin: 0; max-width: 39rem; color: #cee0d6; }
+.blocklist-feature .button { min-width: 0; width: fit-content; padding-inline: 1.6rem; font-size: .94rem; }
+.blocklist-feature a:hover .button { background: var(--signal-bright); }
+@media (max-width: 960px) {
+  .blocklist-feature > a { grid-template-columns: 25% 1fr; }
+  .blocklist-feature img { grid-row: 1 / 3; }
+  .blocklist-feature .button { grid-column: 2; }
+}
+@media (max-width: 580px) {
+  .blocklist-feature > a { display: flex; flex-direction: column; align-items: flex-start; padding: 1.35rem; }
+  .blocklist-feature img { width: 10.5rem; align-self: center; }
+  .blocklist-feature .button { width: 100%; justify-content: center; }
+}
+
 </style>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-VMD9STL32Q"></script>
@@ -1618,6 +1663,7 @@ footer {
       </a>
 
       <nav class="nav desktop-nav" aria-label="Primary navigation">
+        <a href="#blocklist" data-nav="blocklist">Blocklist</a>
         <a href="#about" data-nav="about">Approach</a>
         <a href="#work" data-nav="work">Experience</a>
         <a href="#writing" data-nav="writing">Research</a>
@@ -1627,6 +1673,7 @@ footer {
       <details class="mobile-nav">
         <summary><span>Menu</span><span class="menu-icon" aria-hidden="true"></span></summary>
         <nav aria-label="Mobile navigation">
+          <a href="#blocklist" data-nav="blocklist">Blocklist</a>
           <a href="#about" data-nav="about">Approach</a>
           <a href="#work" data-nav="work">Experience</a>
           <a href="#writing" data-nav="writing">Research</a>
@@ -1699,6 +1746,18 @@ footer {
           <div><strong>Published</strong><span>CrowdStrike research</span></div>
           <div><strong>4</strong><span>Open-source security builds</span></div>
         </div>
+      </section>
+
+      <section class="blocklist-feature" id="blocklist" aria-labelledby="blocklist-title">
+        <a href="https://blocklist.alenperic.com/" data-analytics="open_email_blocklist">
+          <img src="./img/temporary-email.svg" alt="" width="580" height="434" loading="lazy" />
+          <div>
+            <small>Free tool · Weekly updates</small>
+            <h2 id="blocklist-title">Temporary email domain blocklist</h2>
+            <p>Check a domain in your browser, download the text file or subscribe to weekly releases on GitHub.</p>
+          </div>
+          <span class="button button-primary">Open blocklist</span>
+        </a>
       </section>
 
       <section class="section about" id="about" aria-labelledby="about-title">
